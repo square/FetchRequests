@@ -23,9 +23,11 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
+      - name: Verify actions.lock
+        uses: github/gh-actions-lock@verify/v0.5.1
       - name: Build
-        uses: mxcl/xcodebuild@v3
+        uses: mxcl/xcodebuild@v3.6.0
         with:
           platform: ${{ matrix.platform }}
           scheme: FetchRequests-${{ matrix.platform }}
@@ -41,7 +43,7 @@ jobs:
     needs: build
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
       - name: Swift Lint
         run: |
           command -v swiftlint || brew install --quiet swiftlint
@@ -53,7 +55,7 @@ jobs:
       - name: Pod Lint
         run: pod lib lint --quick --fail-fast --verbose --skip-tests
       - name: Example Project
-        uses: mxcl/xcodebuild@v3
+        uses: mxcl/xcodebuild@v3.6.0
         with:
           platform: iOS
           scheme: iOS Example
